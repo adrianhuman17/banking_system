@@ -14,7 +14,7 @@ stage = primaryStage;
 
 public static void show(Parent root) {
 if (stage.getScene() == null) {
-stage.setScene(new Scene(root, 600, 420));
+stage.setScene(new Scene(root, 900, 600));
 } else {
 stage.getScene().setRoot(root);
 }
