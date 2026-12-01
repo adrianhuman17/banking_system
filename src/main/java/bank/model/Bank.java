@@ -25,6 +25,10 @@ public class Bank {
         customers.add(c);
     }
 
+    public void removeCustomer(Customer c) {
+        customers.remove(c);
+    }
+
     public Customer findCustomerByUsername(String username) {
         for (Customer c : customers) {
             if (c.getUsername().equals(username)) {
@@ -55,6 +59,20 @@ public class Bank {
     public String nextAccountNumber() {
         accountCounter++;
         return "ACC" + accountCounter;
+    }
+
+    public void syncCounters() {
+        for (Customer c : customers) {
+            customerCounter = Math.max(customerCounter, numberIn(c.getCustomerId()));
+            for (Account a : c.getAccounts()) {
+                accountCounter = Math.max(accountCounter, numberIn(a.getAccountNumber()));
+            }
+        }
+    }
+
+    private static int numberIn(String id) {
+        String digits = id.replaceAll("\\D", "");
+        return digits.isEmpty() ? 0 : Integer.parseInt(digits);
     }
 
     public YearMonth getLastInterestMonth() {

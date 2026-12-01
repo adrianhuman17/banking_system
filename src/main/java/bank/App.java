@@ -1,5 +1,6 @@
 package bank;
 
+import bank.controller.AppContext;
 import bank.controller.InterestController;
 import bank.gui.LoginView;
 import bank.gui.SceneManager;
@@ -14,6 +15,8 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
+        AppContext.initialise();
+
         SceneManager.init(stage);
         stage.setTitle("Banking System");
         SceneManager.show(LoginView.create());

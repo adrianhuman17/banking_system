@@ -41,7 +41,8 @@ public class StaffView {
                 individualTab(controller),
                 companyTab(controller),
                 openAccountTab(controller),
-                interestTab(controller));
+                interestTab(controller),
+                sampleDataTab(controller));
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         BorderPane root = new BorderPane();
@@ -178,5 +179,24 @@ public class StaffView {
         VBox box = new VBox(15, info, pay, message);
         box.setPadding(new Insets(20));
         return new Tab("Pay Interest", box);
+    }
+        private static Tab sampleDataTab(StaffController controller) {
+        Label info = new Label("Adds 10 sample customers (7 individuals and 3 companies) with accounts.\n"
+                + "Sample logins: sample1 to sample10, password pass123.");
+        Button insert = new Button("Insert 10 sample customers");
+        Label message = GuiUtil.newMessage();
+
+        insert.setOnAction(e -> {
+            try {
+                int count = controller.insertSampleData();
+                GuiUtil.showOk(message, count + " sample customers inserted.");
+            } catch (RuntimeException ex) {
+                GuiUtil.showError(message, ex.getMessage());
+            }
+        });
+
+        VBox box = new VBox(15, info, insert, message);
+        box.setPadding(new Insets(20));
+        return new Tab("Sample Data", box);
     }
 }
